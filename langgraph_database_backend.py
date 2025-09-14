@@ -9,9 +9,9 @@ import os
 import sqlite3
 
 load_dotenv()
-# google_api_key = str(os.getenv("GOOGLE_API_KEY"))
-print("GOOGLE_API_KEY loaded:", os.getenv("GOOGLE_API_KEY") is not None)
-llm=ChatGoogleGenerativeAI(model='gemini-1.5-flash',google_api_key="AIzaSyBOUVnsI51P86VuV7re58DneDNKfTUAeLk")
+google_api_key = os.getenv("GOOGLE_API_KEY")
+# print("GOOGLE_API_KEY loaded:", os.getenv("GOOGLE_API_KEY") is not None)
+llm=ChatGoogleGenerativeAI(model='gemini-1.5-flash',google_api_key=google_api_key)
 
 class ChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
